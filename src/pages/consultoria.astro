@@ -11,23 +11,27 @@ const pasos = [
   { t: 'Decides con calma', d: 'Si te encaja, te mando una propuesta cerrada. Si no, tan amigos.' },
 ];
 ---
-<Base titulo="Consultoría gratuita" descripcion="Una llamada de 20 minutos para ver dónde se le escapan clientes a tu inmobiliaria y qué tendría sentido mejorar. Sin compromiso.">
+<Base titulo="Consultoría gratuita" descripcion="Reserva una llamada de 20 minutos para ver dónde se le escapan clientes a tu inmobiliaria y qué tendría sentido mejorar. Sin compromiso.">
   <section class="c-hero">
     <div class="foto" aria-hidden="true"><img src="/img/edificio.webp" srcset="/img/edificio-960.webp 960w, /img/edificio.webp 1920w" sizes="100vw" alt="" width="1920" height="1081" fetchpriority="high" /></div>
     <div class="cont c-in">
       <div class="c-txt">
         <span class="etq">Consultoría gratuita</span>
         <h1 class="tit xl">Cuéntame cómo funciona <em>tu inmobiliaria.</em></h1>
-        <p class="ent">Una llamada de 20 minutos para ver dónde se os escapan clientes y qué tendría sentido mejorar. Rellena el formulario y te escribo por WhatsApp para buscar un hueco.</p>
+        <p class="ent">Una llamada de 20 minutos para ver dónde se os escapan clientes y qué tendría sentido mejorar en vuestro caso. Cuéntame cómo trabajáis y elige el día y la hora que mejor te vengan.</p>
         <ul class="datos">
           <li class="cristal"><Icono n="reloj" /><span><b>20 min</b>de llamada</span></li>
           <li class="cristal"><Icono n="telefono" /><span><b>Por teléfono</b>o videollamada</span></li>
           <li class="cristal"><Icono n="mano" /><span><b>Sin compromiso</b>ni permanencia</span></li>
         </ul>
-        <p class="alt">Si lo prefieres, <a href={CONTACTO.whatsapp} target="_blank" rel="noopener">escríbeme directamente por WhatsApp</a>.</p>
+        <p class="alt"><IconoWhatsApp /> <span>¿Prefieres hablarlo por escrito? <a href={CONTACTO.whatsapp} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>.</span></p>
       </div>
 
       <div class="cristal caja" id="caja">
+        <ol class="fases" id="fases" aria-label="Pasos para reservar la llamada">
+          <li class="activa" id="fase1"><i>1</i> Tu inmobiliaria</li>
+          <li id="fase2"><i>2</i> Día y hora</li>
+        </ol>
         <form id="form" novalidate data-webhook={WEBHOOK_CONSULTORIA}>
           <div class="fila2">
             <label>Nombre<input name="nombre" autocomplete="given-name" required maxlength="80" /></label>
@@ -51,24 +55,30 @@ const pasos = [
           <label class="trampa" aria-hidden="true">No rellenar<input name="web" tabindex="-1" autocomplete="off" /></label>
           <label class="acepto"><input type="checkbox" name="privacidad" required /> <span>He leído la <a href="/privacidad" target="_blank">política de privacidad</a> y acepto que VAXOR use estos datos para responder a mi solicitud.</span></label>
           <p class="error" id="error" role="alert" hidden></p>
-          <button class="btn oro enviar" type="submit" id="enviar">Solicitar consultoría <Icono n="flecha" /></button>
+          <button class="btn oro enviar" type="submit" id="enviar">Continuar: elegir día y hora <Icono n="flecha" /></button>
           <p class="rgpd">Responsable: VAXOR ({LEGAL.titular}). Finalidad: responder a tu solicitud y preparar la llamada. Puedes acceder, rectificar o suprimir tus datos escribiendo a {LEGAL.email}. Más información en la <a href="/privacidad">política de privacidad</a>.</p>
         </form>
 
-        <div class="gracias" id="gracias" hidden tabindex="-1">
+        <div class="gracias agenda" id="agenda" hidden tabindex="-1" data-calendly={CONTACTO.calendly}>
+          <h2 class="tit"><span id="g-nombre">Gracias.</span> <em>Ahora elige día y hora.</em></h2>
+          <p>Al reservar te llega la confirmación por correo, y te recuerdo la llamada antes de que empiece.</p>
+          <div class="calendario" id="calendario"></div>
+          <p class="pie-cal">¿No se ve el calendario? <a id="cal-enlace" href={CONTACTO.calendly} target="_blank" rel="noopener">Ábrelo aquí</a>.</p>
+        </div>
+
+        <div class="gracias" id="reservada" hidden tabindex="-1">
           <div class="ic oro"><Icono n="check" /></div>
-          <h2 class="tit"><span id="g-nombre">Gracias.</span> <em>Te escribo hoy mismo por WhatsApp.</em></h2>
-          <p>Si no quieres esperar, escríbeme tú directamente.</p>
-          <div class="botones">
-            <a class="btn vidrio" href={CONTACTO.whatsapp} target="_blank" rel="noopener"><IconoWhatsApp /> Escribirme por WhatsApp</a>
-          </div>
+          <h2 class="tit">Llamada reservada. <em>Hablamos pronto.</em></h2>
+          <p>Te he enviado la confirmación a tu correo, con el día, la hora y la opción de cambiarla si te surge algo.</p>
+          <p class="pie-cal">Si necesitas algo antes, <a href={CONTACTO.whatsapp} target="_blank" rel="noopener">escríbeme por WhatsApp</a>.</p>
         </div>
 
         <div class="gracias" id="fallo" hidden tabindex="-1">
           <h2 class="tit">No se ha podido <em>enviar el formulario.</em></h2>
-          <p>Escríbeme por WhatsApp y lo vemos.</p>
+          <p>Puedes reservar la llamada directamente o escribirme por WhatsApp.</p>
           <div class="botones">
-            <a class="btn oro" href={CONTACTO.whatsapp} target="_blank" rel="noopener"><IconoWhatsApp /> Escribirme por WhatsApp</a>
+            <a class="btn oro" id="fallo-cal" href={CONTACTO.calendly} target="_blank" rel="noopener"><Icono n="calendario" /> Elegir día y hora</a>
+            <a class="btn vidrio" href={CONTACTO.whatsapp} target="_blank" rel="noopener"><IconoWhatsApp /> Escribirme por WhatsApp</a>
           </div>
         </div>
       </div>
@@ -86,7 +96,7 @@ const pasos = [
       </ol>
       <div class="nada rev">
         <p class="remate">No es una llamada para venderte nada. <b>Es para que veas con claridad dónde está tu inmobiliaria y qué podrías mejorar.</b></p>
-        <div class="botones"><a class="btn oro" href="#caja">Solicitar consultoría <Icono n="flecha" /></a><a class="btn vidrio" href="/">Ver qué hacemos</a></div>
+        <div class="botones"><a class="btn oro" href="#caja">Reservar mi llamada <Icono n="flecha" /></a><a class="btn vidrio" href="/">Ver qué hacemos</a></div>
       </div>
     </div>
   </section>
@@ -116,6 +126,32 @@ const pasos = [
   const diag = new URLSearchParams(location.search).get('diag');
   const msj = form.elements.namedItem('mensaje') as HTMLTextAreaElement;
   if (diag && !msj.value) msj.value = 'Resultado del diagnóstico de la web: ' + diag.slice(0, 200) + '\n\n';
+
+  // Calendly con nombre y correo ya puestos
+  const agenda = document.getElementById('agenda')!;
+  const calUrl = (nombre: string, email: string, extra = '') =>
+    agenda.dataset.calendly + '?name=' + encodeURIComponent(nombre) + '&email=' + encodeURIComponent(email) + extra;
+  const abrirCalendario = (nombre: string, email: string) => {
+    const caja = document.getElementById('calendario')!;
+    const f = document.createElement('iframe');
+    f.src = calUrl(nombre, email, '&embed_type=Inline&embed_domain=' + location.host + '&hide_gdpr_banner=1&hide_event_type_details=1&background_color=1a1816&text_color=f7f5f1&primary_color=c69d63');
+    f.title = 'Elegir día y hora de la llamada';
+    caja.replaceChildren(f);
+    (document.getElementById('cal-enlace') as HTMLAnchorElement).href = calUrl(nombre, email);
+  };
+  // Calendly avisa de su altura y de cuándo se ha reservado
+  addEventListener('message', e => {
+    if (e.origin !== 'https://calendly.com' || !e.data?.event) return;
+    const f = document.querySelector<HTMLIFrameElement>('#calendario iframe');
+    if (e.data.event === 'calendly.page_height' && f) f.style.height = parseInt(e.data.payload?.height, 10) + 'px';
+    if (e.data.event === 'calendly.event_scheduled') {
+      agenda.hidden = true;
+      document.getElementById('fases')!.hidden = true;
+      const r = document.getElementById('reservada')!;
+      r.hidden = false; r.focus();
+      document.getElementById('caja')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
 
   const mostrar = (id: string) => {
     form.hidden = true;
@@ -159,8 +195,13 @@ const pasos = [
       const r = await fetch(url, { method: 'POST', body: cuerpo });
       if (!r.ok) throw new Error(String(r.status));
       document.getElementById('g-nombre')!.textContent = `Gracias, ${datos.nombre}.`;
-      mostrar('gracias');
+      abrirCalendario(datos.nombre, datos.email);
+      document.getElementById('fase1')!.className = 'hecha';
+      document.getElementById('fase2')!.className = 'activa';
+      mostrar('agenda');
     } catch {
+      (document.getElementById('fallo-cal') as HTMLAnchorElement).href = calUrl(datos.nombre, datos.email);
+      document.getElementById('fases')!.hidden = true;
       mostrar('fallo');
     }
   });
@@ -175,8 +216,17 @@ const pasos = [
   .datos svg { width: 22px; height: 22px; color: var(--oro); flex: none; }
   .datos span { font-size: 13px; color: var(--tenue); line-height: 1.3; }
   .datos b { display: block; font-size: 15px; color: #fff; }
-  .alt { margin-top: 26px; color: var(--tenue); font-size: 15px; }
+  .alt { display: flex; align-items: center; gap: 10px; margin-top: 26px; color: var(--tenue); font-size: 15px; }
+  .alt svg { width: 20px; height: 20px; flex: none; color: var(--wa); }
   .alt a { color: var(--oro2); }
+
+  .fases { list-style: none; display: flex; gap: 8px; margin-bottom: 26px; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--tenue); }
+  .fases li { display: flex; align-items: center; gap: 8px; flex: 1; padding-bottom: 12px; border-bottom: 2px solid var(--linea); }
+  .fases i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--linea); font-style: normal; font-size: 12px; }
+  .fases .activa { color: var(--tinta); border-color: var(--oro); }
+  .fases .activa i { background: var(--oro); border-color: var(--oro); color: #0f0d0b; }
+  .fases .hecha { border-color: rgba(198, 157, 99, .5); }
+  .fases .hecha i { border-color: var(--oro); color: transparent; background: center/12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23c69d63' stroke-width='3'/%3E%3C/svg%3E"); }
 
   .caja { padding: 26px 20px; scroll-margin-top: 90px; }
   @media (min-width: 600px) { .caja { padding: 36px; } }
@@ -217,6 +267,13 @@ const pasos = [
   .gracias .ic { margin-bottom: 20px; width: 54px; height: 54px; }
   .gracias .tit { font-size: clamp(30px, 5vw, 44px); }
   .gracias p { color: var(--suave); margin-top: 18px; }
+  .agenda { padding-top: 0; }
+  .agenda .tit { font-size: clamp(28px, 4.4vw, 38px); }
+  .calendario { margin: 22px -8px 0; border-radius: 10px; overflow: hidden; }
+  .calendario :global(iframe) { display: block; width: 100%; height: 720px; border: 0; }
+  @media (max-width: 599px) { .calendario { margin: 20px -14px 0; } .calendario :global(iframe) { height: 1000px; } }
+  .gracias .pie-cal { font-size: 14px; color: var(--tenue); margin-top: 14px; }
+  .pie-cal a { color: var(--oro2); }
 
   .pasos { list-style: none; display: grid; gap: 16px; }
   @media (min-width: 760px) { .pasos { grid-template-columns: 1fr 1fr; } }
