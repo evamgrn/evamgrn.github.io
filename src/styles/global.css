@@ -34,9 +34,9 @@ section { position: relative; padding: 88px 0; }
 /* Etiqueta: texto pequeño en dorado y mayúsculas, como en la web anterior */
 .etq { display: block; font-weight: 600; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--oro); margin-bottom: 18px; }
 
-/* Titulares: serif elegante, la segunda parte en cursiva dorada */
+/* Titulares: serif elegante, la segunda parte en dorado (sin cursiva desde el 04/11: se lee mejor) */
 .tit { font-family: var(--t); font-weight: 500; font-size: clamp(34px, 5.2vw, 54px); line-height: 1.1; letter-spacing: -.015em; }
-.tit em { display: block; font-style: italic; font-weight: 500; color: var(--oro); }
+.tit em { display: block; font-style: normal; font-weight: 500; color: var(--oro); }
 .tit.xl { font-size: clamp(40px, 6vw, 72px); line-height: 1.05; text-shadow: 0 2px 24px rgba(0, 0, 0, .45); }
 .ent { font-size: clamp(17px, 2.1vw, 19px); color: var(--suave); margin-top: 22px; max-width: 620px; }
 .cabeza { margin-bottom: 52px; max-width: 760px; }
